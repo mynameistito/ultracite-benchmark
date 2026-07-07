@@ -1,0 +1,16 @@
+{
+  "name": "ultracite-benchmark",
+  "module": "benchmark.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "benchmark": "bun run benchmark.ts",
+    "setup": "bun run scripts/setup.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "devDependencies": {
+    "@biomejs/biome": "2.5.2",
+    "@types/bun": "latest",
+    "ultracite": "7.9.0"
+  },
+  "name": "biome",
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "check": "ultracite check",
+    "fix": "ultracite fix"
+  },
+  "type": "module",
+  "module": "index.ts",
+  "private": true
+}

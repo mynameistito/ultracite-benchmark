@@ -1,0 +1,21 @@
+{
+  "devDependencies": {
+    "@types/bun": "latest",
+    "eslint-plugin-github": "6.0.0",
+    "eslint-plugin-sonarjs": "^4.1.0",
+    "oxfmt": "^0.58.0",
+    "oxlint": "^1.73.0",
+    "ultracite": "7.9.0"
+  },
+  "name": "oxlint",
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "check": "ultracite check",
+    "fix": "ultracite fix"
+  },
+  "type": "module",
+  "module": "index.ts",
+  "private": true
+}
