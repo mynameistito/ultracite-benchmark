@@ -7,7 +7,7 @@ import {
   statSync,
 } from "node:fs"
 import { join, resolve } from "node:path"
-import { spawn } from "node:child_process"
+import { spawn, spawnSync } from "node:child_process"
 import {
   LINTERS,
   VERSIONS,
@@ -155,8 +155,10 @@ function formatMs(ms: number): string {
   return `${ms.toFixed(1)}ms`
 }
 
-function formatDelta(baselineMs: number, currentMs: number): string {
-  return `${(((currentMs - baselineMs) / baselineMs) * 100).toFixed(1)}%`
+function formatMultiplier(baselineMs: number, currentMs: number): string {
+  const ratio = currentMs / baselineMs
+  const formatted = ratio.toFixed(1)
+  return ratio >= 1 ? `+${formatted}x` : `${formatted}x`
 }
 
 function printLinterTable(linter: UltraciteLinter, results: RunResult[]): void {
@@ -196,11 +198,11 @@ function printLinterTable(linter: UltraciteLinter, results: RunResult[]): void {
     const checkDelta =
       version === BASELINE_VERSION
         ? "baseline"
-        : formatDelta(baselineCheck, check.medianMs)
+        : formatMultiplier(baselineCheck, check.medianMs)
     const fixDelta =
       version === BASELINE_VERSION
         ? "baseline"
-        : formatDelta(baselineFix, fix.medianMs)
+        : formatMultiplier(baselineFix, fix.medianMs)
 
     console.log(
       version.padEnd(12) +
@@ -248,6 +250,39 @@ function printSummary(results: RunResult[], wallMs: number): void {
     printPerRunTimings(linter, results)
   }
 
+  printSystemInfo()
+}
+
+function printSystemInfo(): void {
+  console.log("")
+  console.log("System environment")
+  console.log("=".repeat(72))
+
+  const result = spawnSync(
+    "bunx",
+    [
+      "envinfo",
+      "--system",
+      "--title",
+      "Ultracite Benchmark Environment",
+    ],
+    {
+      cwd: ROOT,
+      encoding: "utf8",
+      shell: true,
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  )
+
+  if (result.status !== 0) {
+    console.log("Failed to collect system info via envinfo.")
+    if (result.stderr?.trim()) {
+      console.log(result.stderr.trim())
+    }
+    return
+  }
+
+  console.log(result.stdout.trim())
   console.log("")
 }
 
