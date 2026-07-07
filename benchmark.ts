@@ -157,7 +157,7 @@ function formatMs(ms: number): string {
 
 function formatMultiplier(baselineMs: number, currentMs: number): string {
   const ratio = currentMs / baselineMs
-  const formatted = ratio.toFixed(1)
+  const formatted = ratio.toFixed(3)
   return ratio >= 1 ? `+${formatted}x` : `${formatted}x`
 }
 
